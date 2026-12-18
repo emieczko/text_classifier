@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.sparse import csr_matrix
 
 
 def document_frequency(documents: list[list[str]]) -> dict[str, int]:
@@ -66,3 +67,26 @@ def l2_normalize(vector: dict[int, float]) -> dict[int, float]:
         return {}
     
     return {index: weight / magnitude for index, weight in vector.items()}
+
+
+def build_matrix(documents: list[list[str]], vocab: dict[str, int], idf: np.ndarray) -> csr_matrix:
+    data, indices = [], []
+    indptr = [0]
+
+    for document in documents:
+        normalized = l2_normalize(compute_tfidf(compute_tf(document, vocab), idf))
+
+        for index, weight in sorted(normalized.items()):
+            indices.append(index)
+            data.append(weight)
+
+        indptr.append(len(data))
+
+    return csr_matrix((data, indices, indptr), shape=(len(documents), len(vocab)))
+
+
+def fit(documents: list[list[str]], min_df: int = 2) -> tuple[dict[str, int], np.ndarray]:
+    df = document_frequency(documents)
+    vocab = build_vocabulary(df, min_df)
+    idf = compute_idf(df, vocab, len(documents))
+    return (vocab, idf)
