@@ -2,6 +2,7 @@ from pathlib import Path
 
 
 def load_tweeteval(split: str) -> list[tuple[str, int]]:
+    """loads a tweeteval dataset (either test, train, or val) and returns a list of tuples that are (sentence, label)"""
     split = split.lower()
     if split not in ("test", "train", "val"):
         raise ValueError(f"invalid dataset split: {split}")
@@ -24,11 +25,3 @@ def load_tweeteval(split: str) -> list[tuple[str, int]]:
     labels = [int(x) for x in labels]
 
     return list(zip(texts, labels))
-
-if __name__ == "__main__":
-    data = load_tweeteval("train")
-
-    print(len(data))
-    print(data[:5])
-    print(type(data[0][0]))
-    print(type(data[0][1]))

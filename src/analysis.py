@@ -3,21 +3,27 @@ from dataset import load_tweeteval
 
 
 def class_distribution(data: list[tuple[str, int]]) -> dict[int, int]:
+    """returns the distribution of negative, neutral, and positive counts"""
     counts = {0: 0, 1: 0, 2: 0}
     for _, label in data:
         counts[label] += 1
 
     return counts
 
+
 def sentence_lengths(data: list[tuple[str, int]]) -> list[int]:
+    """returns the word count of each tweet"""
     return [len(x.split()) for x, _ in data]
 
+
 def word_frequencies(data: list[tuple[str, int]]) -> dict[str, int]:
+    """returns the words and their total frequencies """
     frequencies = {}
     for text, _ in data: 
         for word in text.split():
             frequencies[word] = frequencies.get(word, 0) + 1
     return frequencies 
+
 
 if __name__ == "__main__":
     data = load_tweeteval("train")
