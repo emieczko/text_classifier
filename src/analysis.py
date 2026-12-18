@@ -8,6 +8,7 @@ from preprocessing import clean_tweet, normalize_text
 def class_distribution(data: list[tuple[str, int]]) -> dict[int, int]:
     """returns the distribution of negative, neutral, and positive counts"""
     counts = {0: 0, 1: 0, 2: 0}
+
     for _, label in data:
         counts[label] += 1
 
@@ -22,18 +23,22 @@ def sentence_lengths(data: list[tuple[str, int]]) -> list[int]:
 def word_frequencies(data: list[tuple[str, int]]) -> dict[str, int]:
     """returns the words and their total frequencies """
     frequencies = {}
+
     for text, _ in data: 
         for word in text.split():
             frequencies[word] = frequencies.get(word, 0) + 1
+
     return frequencies 
 
 
 def unicode_frequencies(data: list[tuple[str, int]]) -> dict[str, int]:
     """returns escaped unicode characters and their frequencies"""
     frequencies = {}
+
     for text, _ in data:
         for escape in re.findall(r"\\u[0-9a-fA-F]{4}", text):
             frequencies[escape] = frequencies.get(escape, 0) + 1
+            
     return frequencies
 
 
