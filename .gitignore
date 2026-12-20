@@ -9,6 +9,7 @@ __pycache__/
 .pytest_cache/
 src/temp.py
 *.txt
+sentiment_bench/
 
 # macOS
 .DS_Store
