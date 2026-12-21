@@ -16,4 +16,13 @@ def generate_ngrams(tokens: list[str], n: int) -> list[str]:
 
 
 def extract_features(tokens: list[str], ngram_range: tuple[int, int] = (1, 1)) -> list[str]:
-    return []
+    """returns a feature list for an inclusive range of ngram sies"""
+    min_n, max_n = ngram_range
+    if min_n < 1 or max_n < min_n: raise ValueError("ngram range bounds invalid")
+
+    features = []
+
+    for n in range(min_n, max_n+1):
+        features.extend(generate_ngrams(tokens, n))
+
+    return features
